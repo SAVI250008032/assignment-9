@@ -1,0 +1,21 @@
+#include <iostream>
+using namespace std;
+struct Color {
+    int red;
+    int green;
+    int blue;
+};
+
+int main() {
+    Color A[5] = { {100,50,220},{120,80,160},{45,180,90},{255,100,0},{90,90,90}};
+    for (int i = 0; i<3; i++){
+       A[i].red = 255 - A[i].red;
+       A[i].green = 255 - A[i].green;
+       A[i].blue = 255 - A[i].blue;
+    }
+    cout << "new RGB values after inverting:\n";
+    for (int i = 0; i<5; i++){
+        cout << "Color " << i+1 << "---" << "R: " << A[i].red << ", "<< "G: "<< A[i].green <<", "<<"B: "<<A[i].blue << endl; 
+    }
+    return 0;
+}
