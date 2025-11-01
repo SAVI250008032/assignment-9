@@ -1,0 +1,37 @@
+#include <iostream>
+#include <string>
+using namespace std;
+struct SalesRecord {
+    string month;
+    float amount;
+};
+
+int main() {
+    SalesRecord A[12];
+    cout << "Enter the details:\n";
+    for (int i = 0; i<12; i++){
+        cout << "Sales "<< i+1 << ":\n";
+        cout << "Month: ";
+        cin >> A[i].month;
+        cout << "Amount: ";
+        cin >> A[i].amount;
+        }
+        float maxAmount = A[0].amount;
+        float minAmount = A[0].amount;
+        string maxMonth = A[0].month;
+        string minMonth = A[0].month;
+        
+        for (int i = 0; i<12; i++){
+            if (A[i].amount > maxAmount) {
+                maxAmount = A[i].amount;
+                maxMonth = A[i].month;
+            }
+            if (A[i].amount < minAmount) {
+                minAmount = A[i].amount;
+                minMonth = A[i].month;
+            }
+        }
+        cout <<"\nMonth with maximum sales: " << maxMonth <<", " << "Amount: " << maxAmount << "\n";
+        cout << "\nMonth with minimun sales: " << minMonth <<", " << "Amount: " << minAmount << "\n";
+    return 0;
+}
